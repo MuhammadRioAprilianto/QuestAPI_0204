@@ -1,13 +1,10 @@
 package com.ktp.questapi.apiservice
 
 import com.ktp.questapi.modeldata.DataSiswa
-import kotlinx.serialization.json.JsonElement
 import retrofit2.Response
 import retrofit2.http.Body
-import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
-import retrofit2.http.Query
 
 interface ServiceApiSiswa {
     @GET("bacaTeman.php")
@@ -15,13 +12,4 @@ interface ServiceApiSiswa {
 
     @POST("insertTM.php")
     suspend fun postSiswa(@Body dataSiswa: DataSiswa): Response<Void>
-
-    @GET("baca1Teman.php")
-    suspend fun getSatuSiswa(@Query("id") id: Int): JsonElement
-
-    @POST("editTM.php")
-    suspend fun editSatuSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): Response<Void>
-
-    @DELETE("deleteTM.php")
-    suspend fun hapusSatuSiswa(@Query("id") id: Int): Response<Void>
 }
