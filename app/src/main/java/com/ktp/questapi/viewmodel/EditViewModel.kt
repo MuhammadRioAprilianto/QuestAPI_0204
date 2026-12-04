@@ -26,8 +26,8 @@ class EditViewModel(
     init {
         viewModelScope.launch {
             try {
-                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                    .toUiStateSiswa(true)
+                val dataSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                uiStateSiswa = dataSiswa.toUiStateSiswa(isEntryValid = true)
             } catch (e: Exception) {
                 println("Error loading siswa for edit: ${e.message}")
                 e.printStackTrace()
@@ -36,8 +36,11 @@ class EditViewModel(
     }
 
     fun updateUiState(detailSiswa: DetailSiswa) {
-        uiStateSiswa =
-            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
+        val updatedDetail = detailSiswa.copy(id = idSiswa)
+        uiStateSiswa = UIStateSiswa(
+            detailSiswa = updatedDetail,
+            isEntryValid = validasiInput(updatedDetail)
+        )
     }
 
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
@@ -49,13 +52,14 @@ class EditViewModel(
     suspend fun editSatuSiswa() {
         if (validasiInput(uiStateSiswa.detailSiswa)) {
             try {
+                val dataToUpdate = uiStateSiswa.detailSiswa.copy(id = idSiswa).toDataSiswa()
                 val call: Response<Void> =
-                    repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+                    repositoryDataSiswa.editSatuSiswa(idSiswa, dataToUpdate)
 
                 if (call.isSuccessful) {
                     println("Update Sukses : ${call.message()}")
                 } else {
-                    println("Update Error : ${call.errorBody()?.string()}")
+                    println("Update Error (${call.code()}): ${call.errorBody()?.string()}")
                 }
             } catch (e: Exception) {
                 println("Update Exception : ${e.message}")
