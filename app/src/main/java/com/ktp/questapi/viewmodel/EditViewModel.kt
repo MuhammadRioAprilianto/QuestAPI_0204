@@ -7,7 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ktp.questapi.repositori.RepositoryDataSiswa
-import com.ktp.questapi.uicontroller.route.DestinasiDetail
+import com.ktp.questapi.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
@@ -18,12 +18,20 @@ class EditViewModel(
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    private val idSiswa: Int = checkNotNull(
+        savedStateHandle.get<Int>(DestinasiEdit.itemIdArg)
+            ?: savedStateHandle.get<String>(DestinasiEdit.itemIdArg)?.toInt()
+    )
 
     init {
         viewModelScope.launch {
-            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                .toUiStateSiswa(true)
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUiStateSiswa(true)
+            } catch (e: Exception) {
+                println("Error loading siswa for edit: ${e.message}")
+                e.printStackTrace()
+            }
         }
     }
 
@@ -40,13 +48,18 @@ class EditViewModel(
 
     suspend fun editSatuSiswa() {
         if (validasiInput(uiStateSiswa.detailSiswa)) {
-            val call: Response<Void> =
-                repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+            try {
+                val call: Response<Void> =
+                    repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
 
-            if (call.isSuccessful) {
-                println("Update Sukses : ${call.message()}")
-            } else {
-                println("Update Error : ${call.errorBody()}")
+                if (call.isSuccessful) {
+                    println("Update Sukses : ${call.message()}")
+                } else {
+                    println("Update Error : ${call.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                println("Update Exception : ${e.message}")
+                e.printStackTrace()
             }
         }
     }
