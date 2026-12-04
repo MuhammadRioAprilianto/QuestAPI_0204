@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.ktp.questapi.uicontroller.route.DestinasiDetail
 import com.ktp.questapi.uicontroller.route.DestinasiEntry
 import com.ktp.questapi.uicontroller.route.DestinasiHome
 import com.ktp.questapi.view.EntrySiswaScreen
@@ -31,7 +32,10 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")
+                }
             )
         }
         composable(DestinasiEntry.route) {
