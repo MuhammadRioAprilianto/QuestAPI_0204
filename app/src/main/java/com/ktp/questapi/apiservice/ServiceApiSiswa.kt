@@ -3,6 +3,7 @@ package com.ktp.questapi.apiservice
 import com.ktp.questapi.modeldata.DataSiswa
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -20,4 +21,7 @@ interface ServiceApiSiswa {
 
     @PUT("editTM.php")
     suspend fun editSatuSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): Response<Void>
+
+    @DELETE("deleteTM.php")
+    suspend fun hapusSatuSiswa(@Query("id") id: Int): Response<Void>
 }
