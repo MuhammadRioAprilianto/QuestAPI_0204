@@ -21,8 +21,10 @@ class JaringanRepositoryDataSiswa(
     override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
-    override suspend fun getSatuSiswa(id: Int): DataSiswa =
-        serviceApiSiswa.getSatuSiswa(id)
+    override suspend fun getSatuSiswa(id: Int): DataSiswa {
+        val list = serviceApiSiswa.getSatuSiswa(id)
+        return list.first()
+    }
 
     override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.editSatuSiswa(id, dataSiswa)

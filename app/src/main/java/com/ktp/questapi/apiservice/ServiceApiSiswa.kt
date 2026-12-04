@@ -6,7 +6,6 @@ import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
-import retrofit2.http.PUT
 import retrofit2.http.Query
 
 interface ServiceApiSiswa {
@@ -17,9 +16,9 @@ interface ServiceApiSiswa {
     suspend fun postSiswa(@Body dataSiswa: DataSiswa): Response<Void>
 
     @GET("baca1Teman.php")
-    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
+    suspend fun getSatuSiswa(@Query("id") id: Int): List<DataSiswa>
 
-    @PUT("editTM.php")
+    @POST("editTM.php")
     suspend fun editSatuSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): Response<Void>
 
     @DELETE("deleteTM.php")
